@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1020">
+  <meta name="description" content="An interactive beginner-friendly demo of how a tiny AI classifier learns from examples and makes a prediction.">
+  <title>AI Works Lab — See how a model learns</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="AI Works Lab home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>AI <b>WORKS</b></span>
+      </a>
+      <div class="runtime"><span class="runtime-dot" aria-hidden="true"></span> Runs on this device</div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="eyebrow-line"></span> A SMALL MACHINE LEARNING LAB</div>
+        <h1 id="page-title">See how AI learns<span class="accent-dot">.</span></h1>
+        <p class="hero-copy">Teach a tiny model with examples. Watch it find word patterns, then try a prediction of your own.</p>
+        <div class="hero-tags" aria-label="Project details">
+          <span><span class="tag-icon">01</span> Learn from examples</span>
+          <span><span class="tag-icon">02</span> No internet or API</span>
+        </div>
+      </section>
+
+      <section class="flow" aria-label="How the model works">
+        <div class="flow-step">
+          <span class="flow-number">01</span>
+          <div><strong>Examples</strong><small>messages with labels</small></div>
+        </div>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="flow-step">
+          <span class="flow-number">02</span>
+          <div><strong>Learning</strong><small>count word patterns</small></div>
+        </div>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="flow-step">
+          <span class="flow-number">03</span>
+          <div><strong>Prediction</strong><small>compare the evidence</small></div>
+        </div>
+        <div class="flow-caption">A simple version of a real ML workflow</div>
+      </section>
+
+      <section class="workspace" aria-label="Interactive AI learning demo">
+        <article class="panel examples-panel">
+          <div class="panel-heading">
+            <div>
+              <div class="panel-kicker"><span>01</span> TRAINING DATA</div>
+              <h2>What the model sees</h2>
+            </div>
+            <span class="count-pill" id="exampleCount">12 examples</span>
+          </div>
+          <p class="panel-description">Each message comes with an answer. These examples are the model’s lesson.</p>
+          <div class="dataset-list" id="datasetList" aria-live="polite"></div>
+          <form class="teach-form" id="teachForm">
+            <label class="input-label" for="trainingText">Teach it one more example</label>
+            <div class="teach-row">
+              <input id="trainingText" name="trainingText" type="text" maxlength="120" placeholder="Write a short message…" autocomplete="off">
+              <select id="trainingLabel" name="trainingLabel" aria-label="Example label">
+                <option value="spam">SPAM</option>
+                <option value="normal">NORMAL</option>
+              </select>
+              <button class="button button-primary" type="submit">Teach model <span aria-hidden="true">↗</span></button>
+            </div>
+            <p class="form-note" id="teachStatus" aria-live="polite">New examples update the model right away.</p>
+          </form>
+        </article>
+
+        <article class="panel patterns-panel">
+          <div class="panel-heading">
+            <div>
+              <div class="panel-kicker"><span>02</span> LEARNED PATTERNS</div>
+              <h2>Words become signals</h2>
+            </div>
+            <span class="signal-icon" aria-hidden="true">✳</span>
+          </div>
+          <p class="panel-description">The model compares how often each word appeared in each group.</p>
+          <div class="scale-labels"><span>← NORMAL</span><span>SPAM →</span></div>
+          <div class="pattern-list" id="patternList" aria-live="polite"></div>
+          <div class="pattern-foot"><span class="mini-dot" aria-hidden="true"></span> Stronger position means a word leaned more toward that label in these examples.</div>
+        </article>
+      </section>
+
+      <section class="prediction-panel" aria-labelledby="predict-title">
+        <div class="prediction-intro">
+          <div class="panel-kicker"><span>03</span> YOUR TURN</div>
+          <h2 id="predict-title">Give the model a new message.</h2>
+          <p>It has not seen this sentence before. What patterns will it find?</p>
+          <div class="try-buttons" aria-label="Try an example">
+            <button type="button" class="try-chip" data-message="Claim your free prize today!">Try a prize message <span aria-hidden="true">↗</span></button>
+            <button type="button" class="try-chip" data-message="The team meeting starts at noon.">Try a meeting message <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+
+        <div class="prediction-work">
+          <form class="predict-form" id="predictForm">
+            <label class="input-label" for="messageInput">New message</label>
+            <div class="predict-row">
+              <input id="messageInput" name="messageInput" type="text" maxlength="160" value="Claim your free prize today!" autocomplete="off" aria-describedby="predictionNote">
+              <button class="button button-primary" type="submit">Predict <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+          <div class="result" id="result" aria-live="polite">
+            <div class="result-main">
+              <div class="result-label">MODEL GUESS</div>
+              <div class="result-class" id="resultClass">SPAM</div>
+              <p id="predictionNote">A score based on the words it learned.</p>
+            </div>
+            <div class="scores" id="scores"></div>
+          </div>
+          <div class="evidence" id="evidence" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <details class="under-the-hood">
+        <summary><span class="hood-icon" aria-hidden="true">⌘</span><span><strong>Under the hood</strong><small>What the tiny model is doing</small></span><span class="summary-arrow" aria-hidden="true">＋</span></summary>
+        <div class="hood-content">
+          <div class="hood-step"><span>1</span><p><b>Split</b> each message into words.</p></div>
+          <div class="hood-step"><span>2</span><p><b>Count</b> how often each word appears under each label.</p></div>
+          <div class="hood-step"><span>3</span><p><b>Compare</b> those learned word frequencies for a new message.</p></div>
+          <div class="hood-step"><span>4</span><p><b>Choose</b> the label with the stronger combined score.</p></div>
+          <p class="hood-note">This demo uses a small Naive Bayes classifier with smoothing. It learns from the examples above; it does not understand language like a person or a large chat model.</p>
+        </div>
+      </details>
+    </main>
+
+    <footer class="footer"><span>AI WORKS LAB</span><span>Learn a pattern. Make a guess. Check the evidence.</span></footer>
+  </div>
+</body>
+</html>
