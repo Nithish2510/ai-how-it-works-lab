@@ -28,6 +28,7 @@ const messageInput = document.getElementById("messageInput");
 const resultClass = document.getElementById("resultClass");
 const scores = document.getElementById("scores");
 const evidence = document.getElementById("evidence");
+const wordLedger = document.getElementById("wordLedger");
 const predictionNote = document.getElementById("predictionNote");
 
 function tokenize(text) {
@@ -176,12 +177,22 @@ function renderScores(prediction) {
 
 function renderEvidence(prediction) {
   evidence.replaceChildren();
+  wordLedger.replaceChildren();
   evidence.append(createElement("span", "evidence-label", "Word evidence"));
 
   const words = [...new Set(prediction.words)];
   for (const word of words) {
+    const row = createElement("div", "word-ledger-row");
+    const wordLabel = createElement("span", "ledger-word", word);
     if (!model.vocabulary.has(word)) {
       evidence.append(createElement("span", "evidence-token unknown", `${word} · new`));
+      row.append(
+        wordLabel,
+        createElement("span", "ledger-count", "not seen"),
+        createElement("span", "ledger-count", "not seen"),
+        createElement("span", "ledger-lean unknown", "ignored")
+      );
+      wordLedger.append(row);
       continue;
     }
     const spamProbability = likelihood(model.classes.spam, word, model.vocabularySize);
@@ -189,6 +200,16 @@ function renderEvidence(prediction) {
     const difference = Math.log(spamProbability / normalProbability);
     const tone = difference > 0.12 ? "spam" : difference < -0.12 ? "normal" : "";
     evidence.append(createElement("span", `evidence-token ${tone}`.trim(), word));
+    const spamCount = model.classes.spam.tokens.get(word) || 0;
+    const normalCount = model.classes.normal.tokens.get(word) || 0;
+    const leanText = tone === "spam" ? "leans SPAM" : tone === "normal" ? "leans NORMAL" : "balanced";
+    row.append(
+      wordLabel,
+      createElement("span", "ledger-count spam", `SPAM ${spamCount}`),
+      createElement("span", "ledger-count normal", `NORMAL ${normalCount}`),
+      createElement("span", `ledger-lean ${tone}`.trim(), leanText)
+    );
+    wordLedger.append(row);
   }
 }
 
@@ -199,6 +220,7 @@ function updatePrediction(text) {
     resultClass.classList.remove("normal");
     scores.replaceChildren();
     evidence.replaceChildren();
+    wordLedger.replaceChildren();
     predictionNote.textContent = "Add an English word so the model has something to compare.";
     predictionNote.classList.add("is-error");
     return;

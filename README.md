@@ -11,14 +11,14 @@ Open `index.html` in a modern browser. It runs locally and does not need an API 
 1. Read the labelled training messages.
 2. Add one more example and choose its label.
 3. See which words now lean toward each label.
-4. Enter a new message and inspect the model's guess and word evidence.
+4. Enter a new message and inspect the model's guess, word evidence, and learned counts for each word.
 5. Expand **Under the hood** for the learning steps.
 
 ## How this demo learns
 
 This project uses a small **Naive Bayes** text classifier. It tokenizes messages into English words, counts how often each word appears in the `SPAM` and `NORMAL` examples, and applies Laplace smoothing so unseen words do not make a class score zero. For a new message, it combines the learned word likelihoods with the class frequency and compares the resulting scores.
 
-The displayed percentages are normalized model scores for this toy dataset. They are not a guarantee that a prediction is correct. The app also marks words it has not seen in the training examples.
+The displayed percentages are normalized model scores for this toy dataset. They are not a guarantee that a prediction is correct. For each input word, the app shows the training counts for both labels and marks words it has not seen in the examples.
 
 ## Project files
 

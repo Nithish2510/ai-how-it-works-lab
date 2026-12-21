@@ -113,6 +113,7 @@ select { width: 95px; color: #d5deec; }
 .result-class { color: var(--red); font-size: 25px; letter-spacing: -.04em; font-weight: 750; }
 .result-class.normal { color: var(--green); }
 .result-main p { color: #9da9bd; font-size: 9px; line-height: 1.4; margin: 3px 0 0; }
+.result-main p.is-error { color: var(--red); }
 .scores { display: grid; gap: 10px; }
 .score-row { display: grid; grid-template-columns: 44px 1fr 31px; gap: 8px; align-items: center; color: #aeb9cb; font-size: 9px; }
 .score-track { height: 7px; background: #26334b; border-radius: 99px; overflow: hidden; }
@@ -126,6 +127,16 @@ select { width: 95px; color: #d5deec; }
 .evidence-token.spam { color: #ffb1aa; background: rgba(255, 139, 135, .12); }
 .evidence-token.normal { color: #a9ebc5; background: rgba(139, 224, 178, .11); }
 .evidence-token.unknown { color: #aab4c4; background: rgba(174, 156, 255, .1); }
+.word-ledger { display: grid; gap: 5px; margin-top: 8px; }
+.word-ledger-row { display: grid; grid-template-columns: minmax(54px, .8fr) 1fr 1fr minmax(58px, .65fr); align-items: center; gap: 7px; padding: 6px 8px; background: rgba(8, 14, 27, .28); border-radius: 7px; color: #96a3b8; font-size: 9px; }
+.ledger-word { color: #dce3ed; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ledger-count { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ledger-count.spam { color: #ffaaa4; }
+.ledger-count.normal { color: #a5e7c1; }
+.ledger-lean { text-align: right; white-space: nowrap; color: #aeb9cb; }
+.ledger-lean.spam { color: var(--red); }
+.ledger-lean.normal { color: var(--green); }
+.ledger-lean.unknown { color: var(--purple); }
 .under-the-hood { margin: 18px 0 0; background: rgba(17, 26, 45, .58); border: 1px solid var(--line); border-radius: var(--radius); }
 .under-the-hood summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 16px 19px; cursor: pointer; }
 .under-the-hood summary::-webkit-details-marker { display: none; }
@@ -179,6 +190,8 @@ select { width: 95px; color: #d5deec; }
   .pattern-row { grid-template-columns: 65px 1fr 58px; gap: 7px; }
   .prediction-panel { padding: 20px 15px; }
   .result { grid-template-columns: 1fr; gap: 12px; }
+  .word-ledger-row { grid-template-columns: 42px 1fr 1fr; }
+  .ledger-lean { grid-column: 1 / -1; text-align: left; }
   .hood-content { grid-template-columns: 1fr; }
   .hood-note { grid-column: auto; }
   .footer { flex-direction: column; padding-bottom: 20px; }
